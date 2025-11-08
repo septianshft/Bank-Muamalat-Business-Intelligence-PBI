@@ -1,0 +1,25 @@
+SELECT
+  t1.Date AS order_date,
+  t4.CategoryName AS category_name,
+  t3.ProdName AS product_name,
+  t3.Price AS product_price,
+  t1.Quantity AS order_qty,
+  
+  (t3.Price * t1.Quantity) AS total_sales,
+  
+  t2.CustomerEmail AS cust_email,
+  t2.CustomerCity AS cust_city
+
+FROM
+  `bank-muamalat-bi-477519.dataset.Orders` AS t1
+JOIN
+  `bank-muamalat-bi-477519.dataset.Customers` AS t2
+  ON t1.CustomerID = t2.CustomerID 
+JOIN
+  `bank-muamalat-bi-477519.dataset.Products` AS t3
+  ON t1.ProdNumber = t3.ProdNumber
+JOIN
+  `bank-muamalat-bi-477519.dataset.ProductCategory` AS t4
+  ON t3.Category = t4.CategoryID
+ORDER BY
+  order_date ASC;
